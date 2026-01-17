@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Penyusunan Tempat Duduk Ujian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sistem Penyusunan Tempat Duduk Ujian</h1>
+            <p>Algoritma Backtracking</p>
+            <div class="server-status" id="serverStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Mengecek server...</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Panel Input -->
+            <section class="input-section">
+                <div class="card">
+                    <h2>Konfigurasi Ruangan</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rows">Baris</label>
+                            <input type="number" id="rows" min="1" max="20" value="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="cols">Kolom</label>
+                            <input type="number" id="cols" min="1" max="20" value="4">
+                        </div>
+                    </div>
+                    <div class="capacity-info">
+                        Kapasitas: <strong id="capacity">12</strong> kursi
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Input Data</h2>
+                    
+                    <div class="input-box">
+                        <h3>1. Tambah Kelas</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="className">Nama Kelas</label>
+                                <input type="text" id="className" placeholder="IF-A">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="btnAddClass">Tambah Kelas</button>
+                        <div class="class-list" id="classList">
+                            <span class="empty-msg-inline">Belum ada kelas</span>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <h3>2. Tambah Mahasiswa</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentClass">Pilih Kelas</label>
+                                <select id="studentClass">
+                                    <option value="">-- Pilih Kelas --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentName">Nama Mahasiswa</label>
+                                <input type="text" id="studentName" placeholder="Ahmad">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="btnAddStudent">Tambah Mahasiswa</button>
+                    </div>
+
+                    <div class="student-list-container">
+                        <h3>Daftar Mahasiswa (<span id="totalStudents">0</span>)</h3>
+                        <div class="class-summary" id="classSummary"></div>
+                        <div class="student-list" id="studentList">
+                            <p class="empty-msg">Belum ada data</p>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-danger" onclick="clearAllStudents()">Hapus Semua</button>
+                            <button class="btn btn-outline" onclick="loadSampleData()">Data Contoh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="generateSeating()" id="generateBtn">
+                    Generate Denah
+                </button>
+            </section>
+
+            <!-- Panel Output -->
+            <section class="output-section">
+                <div class="card">
+                    <h2>Denah Tempat Duduk</h2>
+                    <div id="statusMessage" class="status-message"></div>
+                    <div id="algorithmStats" class="stats"></div>
+                    
+                    <div class="seating-container">
+                        <div class="board-label">PAPAN TULIS</div>
+                        <div class="seating-grid" id="seatingGrid">
+                            <p class="empty-msg">Klik "Generate Denah" untuk melihat hasil</p>
+                        </div>
+                    </div>
+                    <div class="legend" id="legend"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Log Proses</h2>
+                    <div class="process-log" id="processLog">
+                        <p class="empty-msg">Log akan muncul di sini</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Export</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-success" onclick="exportToPDF()">PDF</button>
+                        <button class="btn btn-success" onclick="exportToExcel()">Excel</button>
+                        <button class="btn btn-success" onclick="printSeating()">Print</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Sistem Penyusunan Tempat Duduk Ujian | Backend: Go | Frontend: HTML/CSS/JS</p>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Memproses...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
